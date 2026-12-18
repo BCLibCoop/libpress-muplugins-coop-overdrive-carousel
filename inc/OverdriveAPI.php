@@ -140,12 +140,15 @@ class OverdriveAPI
             ]
         );
 
+        $response_code = wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
 
-        if (wp_remote_retrieve_response_code($response) === 200) {
+        if ($response_code === 200) {
             return isset($data['products']) ? $data['products'] : [];
         } else {
-            throw new \Exception("Could not get product information: " . $data['message'] ?? 'Unknown');
+            throw new \Exception(
+                "Could not get product information, error {$response_code}: " . ($data['message'] ?? 'Unknown')
+            );
         }
     }
 }

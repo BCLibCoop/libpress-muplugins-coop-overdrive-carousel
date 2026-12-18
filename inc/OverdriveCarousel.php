@@ -207,8 +207,8 @@ class OverdriveCarousel
                     return [
                         'title' => $product['title'] ?? '',
                         'author' => $product['primaryCreator']['name'] ?? '',
-                        'link' => $product['contentDetails'][0]['href'],
-                        'image' => $product['images']['cover150Wide']['href'],
+                        'link' => $product['contentDetails'][0]['href'] ?? '',
+                        'image' => $product['images']['cover150Wide']['href'] ?? '',
                     ];
                 }, $products);
 
